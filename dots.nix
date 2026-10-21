@@ -102,13 +102,13 @@ in
   ];
 
   # wallust.toml is copied instead of symlinked so scripts/walmode.sh can edit it.
-  # The user's chosen palette (dark16/light16) survives rebuilds.
+  # The user's chosen palette (dark/light/dark16/light16/softdark/softlight) survives rebuilds.
   home.activation.wallustConfig = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
     target="$HOME/.config/wallust/wallust.toml"
     dir="$HOME/.config/wallust"
     palette=""
     if [ -f "$target" ]; then
-      palette="$(grep -m1 -E '^palette *= *"(dark16|light16)"' "$target" || true)"
+      palette="$(grep -m1 -E '^palette *= *"(dark|light|dark16|light16|softdark|softlight)"' "$target" || true)"
     fi
     # a dir symlinked into the store is read-only; replace it with a real one
     if [ -L "$dir" ]; then
