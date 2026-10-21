@@ -105,11 +105,19 @@ in
   # The user's chosen palette (dark16/light16) survives rebuilds.
   home.activation.wallustConfig = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
     target="$HOME/.config/wallust/wallust.toml"
-    palette="$(grep -m1 -E '^palette *=' "$target" 2>/dev/null || true)"
-    run mkdir -p "$(dirname "$target")"
+    dir="$HOME/.config/wallust"
+    palette=""
+    if [ -f "$target" ]; then
+      palette="$(grep -m1 -E '^palette *= *"(dark16|light16)"' "$target" || true)"
+    fi
+    # a dir symlinked into the store is read-only; replace it with a real one
+    if [ -L "$dir" ]; then
+      run rm -f "$dir"
+    fi
+    run mkdir -p "$dir"
     run rm -f "$target"
     run install -m 644 ${pkgs.writeText "wallust.toml" (template ./eyecandy/wallust/wallust.toml)} "$target"
-    if [ -n "$palette" ] && [ -z "''${DRY_RUN:-}" ]; then
+    if [ -n "$palette" ] && [ -z "''${DRY_RUN:-}" ] && [ -f "$target" ]; then
       sed -i -E "s|^palette *=.*|$palette|" "$target"
     fi
   '';
