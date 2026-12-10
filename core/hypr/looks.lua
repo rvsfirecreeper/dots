@@ -43,10 +43,12 @@ function looks.customize(colors)
           },
 
           blur = {
-              enabled   = true,
-              size      = 10,
-              passes    = 2,
-              vibrancy  = 0.2,
+              enabled          = true,
+              size             = 20,
+              variant          = "frost",
+              passes           = 1,
+              vibrancy         = 0.2,
+              ignore_opacity   = false,
           },
       },
 
