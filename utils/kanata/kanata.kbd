@@ -10,7 +10,7 @@
   backshft (tap-hold 200 100 bspc lsft)
 )
 (deflayer qwerty
-  grv  1    2    3    4    5    6    7    8    9    0    -    =    bspc
+  XX  1    2    3    4    5    6    7    8    9    0    -    =    bspc
   tab  q    w    e    r    t    y    u    i    o    p    [    ]    \
   @escsuper a    s    d    f    g    h    j    k    l    ;    '    ret
   @backshft z    x    c    v    b    n    m    ,    .    /    rsft
