@@ -3,7 +3,7 @@
   tab  q    w    e    r    t    y    u    i    o    p    [    ]    \
   caps a    s    d    f    g    h    j    k    l    ;    '    ret
   lsft z    x    c    v    b    n    m    ,    .    /    rsft
-  lctl lmet lalt           spc            ralt rmet rctl
+  lctl lmet lalt           spc            ralt rmet rctl f13
 )
 (defalias
   escsuper (tap-hold 200 200 esc lmet)
@@ -14,7 +14,7 @@
   tab  q    w    e    r    t    y    u    i    o    p    [    ]    \
   @escsuper a    s    d    f    g    h    j    k    l    ;    '    ret
   @backshft z    x    c    v    b    n    m    ,    .    /    rsft
-  lctl lmet lalt           spc            ralt rmet rctl
+  lctl lmet lalt           spc            ralt rmet rctl @escsuper
 )
 #|
 (defsrc
