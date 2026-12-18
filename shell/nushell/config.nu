@@ -25,3 +25,7 @@ zoxide init nushell | save -f ~/.zoxide.nu
 source ~/.zoxide.nu
 starship init nu | save -f ($nu.data-dir | path join "vendor/autoload/starship.nu")
 fastfetch
+
+def --wrapped gpush [...args] {
+    with-env { GIT_SSH_COMMAND: $"ssh -F /dev/null -i ($env.HOME)/.ssh/id_ed25519 -o IdentitiesOnly=yes" } { git push ...$args }
+}

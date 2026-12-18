@@ -3,3 +3,4 @@ export PATH="$PATH:$HOME/.scripts"
 fastfetch
 eval "$(zoxide init bash)"
 eval "$(starship init bash)"
+alias gpush="GIT_SSH_COMMAND='ssh -F /dev/null -i ~/.ssh/id_ed25519 -o IdentitiesOnly=yes' git push"

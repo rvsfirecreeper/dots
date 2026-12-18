@@ -5,4 +5,5 @@ if status is-interactive
     fastfetch
     zoxide init fish | source
     starship init fish | source
+    alias gpush="GIT_SSH_COMMAND='ssh -F /dev/null -i ~/.ssh/id_ed25519 -o IdentitiesOnly=yes' git push"
 end
