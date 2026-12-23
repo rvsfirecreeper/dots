@@ -1,7 +1,6 @@
 import QtQuick
 import qs
 
-// A single icon cell in the status row. Optionally widens on hover and emits clicked.
 Rectangle {
     id: root
     property string icon

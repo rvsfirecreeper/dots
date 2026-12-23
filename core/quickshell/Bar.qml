@@ -32,7 +32,7 @@ Scope {
       }
       ClockModule {}
       WorkspaceModule {}
-      StatusModule {wallSwitcher: wallSwitch} // flex
+      StatusModule {} // flex
     }
   }
 }

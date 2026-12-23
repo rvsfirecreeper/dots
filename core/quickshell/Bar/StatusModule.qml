@@ -12,7 +12,6 @@ Rectangle {
     implicitWidth: statusRow.implicitWidth + 20
     implicitHeight: parent.height
     radius: 18
-    required property WallpaperSwitcher wallSwitcher
     Row {
         id: statusRow
         anchors.margins: 10
@@ -24,10 +23,6 @@ Rectangle {
         layoutDirection: Qt.RightToLeft
 
         LauncherButton {}
-        BarIcon {
-            icon: "󰸉"
-            onClicked: root.wallSwitcher.visible = !root.wallSwitcher.visible
-        }
         WifiIndicator {}
         PowerMenu {}
     }
