@@ -32,10 +32,6 @@ Scope {
       }
       ClockModule {}
       WorkspaceModule {}
-      WallpaperSwitcher {
-        id: wallSwitch
-        window: barWindow
-      }
       StatusModule {wallSwitcher: wallSwitch} // flex
     }
   }
